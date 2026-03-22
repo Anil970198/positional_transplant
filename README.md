@@ -28,11 +28,21 @@ We need to mathematically prove that the model can structurally map the semantic
 **What did we use?** 
 We gave the network two distinct images of the same object class showing radically different poses:
 * **Image A (Content):** A tall, bright orange tabby cat standing completely upright on all four legs.
+  
+  ![Image A (Content): Standing Cat](cat_standing.png)
+
 * **Image B (Position Source):** An orange tabby cat tightly curled up into a flat, circular ball, fast asleep.
 
+  ![Image B (Positions): Sleeping Cat](cat_sleeping.png)
+
 **What did we get?**
-1. **The Correspondence Map (`01_correspondences.png`):** Before the transplant, we mapped the patches natively. Despite the massive 2D deformation (a towering vertical cat vs. a flat circular cat), the network successfully mapped the structural features. It perfectly linked the ears of the standing cat to the heavily folded ears of the sleeping cat.
-2. **The Positional Shift Heatmap (`05_feature_shift.png`):** When we performed the surgical transplant (injecting the sleeping cat's X/Y coordinates into the standing cat), the network's understanding of the original standing cat experienced a massive mathematical shock. The heatmap proves the image's features wildly shifted—hitting an intense maximum shift of **0.9965**—specifically targeted exactly over the cat's highly deformed body parts. 
+1. **The Correspondence Map:** Before the transplant, we mapped the patches natively. Despite the massive 2D deformation (a towering vertical cat vs. a flat circular cat), the network successfully mapped the structural features. It perfectly linked the ears of the standing cat to the heavily folded ears of the sleeping cat.
+
+   ![Correspondence Map Proof](results/01_correspondences.png)
+
+2. **The Positional Shift Heatmap:** When we performed the surgical transplant (injecting the sleeping cat's X/Y coordinates into the standing cat), the network's understanding of the original standing cat experienced a massive mathematical shock. The heatmap proves the image's features wildly shifted—hitting an intense maximum shift of **0.9965**—specifically targeted exactly over the cat's highly deformed body parts. 
+
+   ![Feature Shift Heatmap](results/05_feature_shift.png)
 
 **What does it mean?**
 A maximum feature shift of `0.9965` means that the tokens shifted almost 90-degrees orthogonally in their high-dimensional vector space. The sleeping cat's coordinates forcefully overwhelmed the standing cat's visual boundaries. In simple terms: the AI mathematically "unrolled" the sleeping coordinates to map onto the standing skeleton. This visually and mathematically proves that DINOv2 completely separates visual content ("what it is") from spatial coordinate reasoning ("where the parts go"). 
